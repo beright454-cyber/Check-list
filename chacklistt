@@ -1,0 +1,58 @@
+/**
+ * PDF Form Checkbox KG Validator
+ * Author: Your Name
+ * GitHub: https://github.com/yourusername/your-repo
+ * Description:
+ * Automatically validates related KG fields when a checkbox is clicked.
+ * If the KG field is empty, the checkbox is unchecked and highlighted in red.
+ * If filled, the checkbox is highlighted in green.
+ */
+
+// Map: Checkbox field name => Related KG text field name
+var fieldMap = {
+    "CB_GopalBhogChal": "KG_GopalBhogChal",
+    "CB_AtopChal": "KG_AtopChal",
+    "CB_MugDal": "KG_MugDal",
+    "CB_Ghee": "KG_Ghee",
+    "CB_LobonSendha": "KG_LobonSendha",
+    "CB_Alu": "KG_Alu",
+    "CB_Begun": "KG_Begun",
+    "CB_Kumro": "KG_Kumro",
+    "CB_Phulkopi": "KG_Phulkopi",
+    "CB_ShuktoShobji": "KG_ShuktoShobji",
+    "CB_Sandesh": "KG_Sandesh",
+    "CB_Rasgolla": "KG_Rasgolla",
+    "CB_NarkelNaru": "KG_NarkelNaru",
+    "CB_MishtiDoi": "KG_MishtiDoi",
+    "CB_Kala": "KG_Kala",
+    "CB_Aapel": "KG_Aapel",
+    "CB_Angur": "KG_Angur",
+    "CB_Dalim": "KG_Dalim",
+    "CB_Dudh": "KG_Dudh",
+    "CB_Modhu": "KG_Modhu"
+};
+
+/**
+ * Attaches a validation action to all checkboxes
+ * Usage: Paste this script into Acrobat's Document JavaScript section
+ */
+function attachKGValidation() {
+    for (var cbName in fieldMap) {
+        var cbField = this.getField(cbName);
+        if (cbField) {
+            cbField.setAction("MouseUp", `
+                var qty = this.getField("${fieldMap[cbName]}").value;
+                if (qty === "") {
+                    event.target.checkThisBox(0, false);
+                    app.alert("Please enter KG before checking this box!");
+                    event.target.strokeColor = color.red;
+                } else {
+                    event.target.strokeColor = color.green;
+                }
+            `);
+        }
+    }
+}
+
+// Run automatically when the PDF opens
+attachKGValidation();
